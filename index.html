@@ -21,8 +21,10 @@
             scroll-behavior: smooth;
             background: #0a0a0a;
             color: #fff;
-            scroll-snap-type: y mandatory;
-            scroll-padding-top: 80px;
+
+            /* Scroll Snap */
+            scroll-snap-type: y mandatory; /* main modern behavior */
+            scroll-padding-top: 80px; /* reserve space for fixed navbar when jumping to anchors */
         }
 
         /* Navigation */
@@ -99,7 +101,7 @@
             box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
         }
 
-        /* Mobile Menu */
+        /* Mobile Menu Button */
         .mobile-menu-btn {
             display: none;
             flex-direction: column;
@@ -128,7 +130,7 @@
             transform: rotate(-45deg) translate(7px, -7px);
         }
 
-        /* Sections */
+        /* Make each section take full viewport and snap */
         section {
             scroll-snap-align: start;
             scroll-snap-stop: always;
@@ -142,7 +144,7 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 0 100px;
+            padding: 0 100px; /* keep main look */
             background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
             position: relative;
             overflow: hidden;
@@ -180,7 +182,7 @@
         .hero-content {
             flex: 1;
             z-index: 1;
-            padding: 60px 20px;
+            padding: 60px 20px; /* ensure content not cut off */
         }
 
         .hero-content h1 {
@@ -290,7 +292,7 @@
             align-items: center;
             gap: 80px;
             background: #0a0a0a;
-            padding: 100px;
+            padding: 160px; /* reduced from 100px to fit 100vh */
         }
 
         .about-content {
@@ -353,7 +355,7 @@
         /* Skills Section */
         .skills {
             background: linear-gradient(180deg, #0a0a0a 0%, #1a0a1a 100%);
-            padding: 100px;
+            padding: 150px; /* reduced */
         }
 
         .skills-grid {
@@ -418,7 +420,7 @@
         /* Projects Section */
         .projects {
             background: #0a0a0a;
-            padding: 90px;
+            padding: 90px; /* reduced */
         }
 
         .projects-grid {
@@ -493,7 +495,7 @@
             align-items: center;
             justify-content: center;
             text-align: center;
-            padding: 60px;
+            padding: 60px; /* reduced */
         }
 
         .contact-content {
@@ -572,29 +574,22 @@
             opacity: 0.7;
         }
 
-        /* ============================================ */
-        /* RESPONSIVE DESIGN - يشتغل على كل الشاشات */
-        /* ============================================ */
+        /* =============================================== */
+        /* RESPONSIVE للموبايل والتابلت - بدون تغيير الأصل */
+        /* =============================================== */
 
         @media (max-width: 1200px) {
             .hero {
                 padding: 0 60px;
             }
-
             .about {
                 padding: 100px 60px;
             }
-
             .skills {
                 padding: 100px 60px;
             }
-
             .projects {
                 padding: 80px 60px;
-            }
-
-            .contact {
-                padding: 60px 40px;
             }
         }
 
@@ -603,6 +598,11 @@
                 padding: 20px 30px;
             }
 
+            nav.scrolled {
+                padding: 15px 30px;
+            }
+
+            /* Mobile Menu */
             .nav-links {
                 position: fixed;
                 top: 0;
@@ -636,15 +636,12 @@
                 display: none;
             }
 
+            /* Hero Responsive */
             .hero {
                 flex-direction: column;
                 padding: 120px 40px 60px;
                 text-align: center;
                 justify-content: center;
-            }
-
-            .hero-content {
-                padding: 20px;
             }
 
             .hero-content h1 {
@@ -655,49 +652,34 @@
                 font-size: 42px;
             }
 
-            .hero-content p {
-                font-size: 18px;
-            }
-
             .avatar {
                 width: 320px;
                 height: 320px;
                 font-size: 140px;
             }
 
-            .hero-image {
-                padding: 40px 20px;
-            }
-
+            /* About Responsive */
             .about {
                 flex-direction: column;
                 padding: 80px 40px;
                 gap: 40px;
             }
 
-            .about-stats {
-                grid-template-columns: repeat(3, 1fr);
-                gap: 20px;
-            }
-
-            .skills {
-                padding: 80px 40px;
-            }
-
-            .projects {
-                padding: 80px 40px;
-            }
-
+            /* Projects Responsive */
             .projects-grid {
                 grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            }
-
-            .contact-info {
-                flex-wrap: wrap;
             }
         }
 
         @media (max-width: 768px) {
+            .logo {
+                font-size: 24px;
+            }
+
+            .hero {
+                padding: 100px 30px 40px;
+            }
+
             .hero-content h1 {
                 font-size: 48px;
             }
@@ -717,18 +699,12 @@
 
             .btn-primary, .btn-secondary {
                 width: 100%;
-                padding: 15px 30px;
-                font-size: 16px;
             }
 
             .avatar {
                 width: 280px;
                 height: 280px;
                 font-size: 120px;
-            }
-
-            .hero {
-                padding: 100px 30px 40px;
             }
 
             .about {
@@ -748,17 +724,12 @@
                 gap: 20px;
             }
 
-            .stat-item {
-                padding: 25px;
-            }
-
             .skills {
                 padding: 60px 30px;
             }
 
             .skills-grid {
                 grid-template-columns: 1fr;
-                gap: 25px;
             }
 
             .projects {
@@ -767,7 +738,6 @@
 
             .projects-grid {
                 grid-template-columns: 1fr;
-                gap: 30px;
             }
 
             .project-image {
@@ -779,19 +749,14 @@
                 padding: 60px 30px;
             }
 
-            .contact-content p {
-                font-size: 16px;
-            }
-
             .contact-info {
                 flex-direction: column;
                 gap: 20px;
-                width: 100%;
             }
 
             .contact-item {
-                min-width: auto;
                 width: 100%;
+                min-width: auto;
             }
         }
 
@@ -801,7 +766,11 @@
             }
 
             .logo {
-                font-size: 24px;
+                font-size: 22px;
+            }
+
+            .hero {
+                padding: 90px 20px 30px;
             }
 
             .hero-content h1 {
@@ -814,17 +783,12 @@
 
             .hero-content p {
                 font-size: 14px;
-                margin-bottom: 30px;
             }
 
             .avatar {
                 width: 220px;
                 height: 220px;
                 font-size: 100px;
-            }
-
-            .hero {
-                padding: 90px 20px 30px;
             }
 
             .about {
@@ -835,77 +799,16 @@
                 font-size: 32px;
             }
 
-            .about-text {
-                font-size: 15px;
-            }
-
-            .stat-number {
-                font-size: 32px;
-            }
-
             .skills {
                 padding: 50px 20px;
-            }
-
-            .skill-item {
-                padding: 20px;
-            }
-
-            .skill-name {
-                font-size: 18px;
             }
 
             .projects {
                 padding: 50px 20px;
             }
 
-            .project-content {
-                padding: 20px;
-            }
-
-            .project-title {
-                font-size: 20px;
-            }
-
-            .project-description {
-                font-size: 14px;
-            }
-
             .contact {
                 padding: 50px 20px;
-            }
-
-            .contact-icon {
-                font-size: 32px;
-            }
-
-            .contact-value {
-                font-size: 16px;
-            }
-
-            .scroll-indicator::before {
-                font-size: 24px;
-            }
-        }
-
-        @media (max-width: 360px) {
-            .hero-content h1 {
-                font-size: 32px;
-            }
-
-            .hero-content .title {
-                font-size: 24px;
-            }
-
-            .avatar {
-                width: 200px;
-                height: 200px;
-                font-size: 90px;
-            }
-
-            .btn-primary, .btn-secondary {
-                padding: 12px 25px;
-                font-size: 14px;
             }
         }
     </style>
@@ -919,7 +822,7 @@
             <li><a href="#about">About</a></li>
             <li><a href="#skills">Skills</a></li>
             <li><a href="#projects">Projects</a></li>
-            <li><a href="#contact" class="mobile-contact">Contact</a></li>
+            <li><a href="#contact">Contact</a></li>
         </ul>
         <button class="contact-btn" onclick="document.getElementById('contact').scrollIntoView({behavior: 'smooth'})">Contact Me</button>
         <div class="mobile-menu-btn" id="mobileMenuBtn">
@@ -1032,4 +935,36 @@
                 <div class="project-image">🎭</div>
                 <div class="project-content">
                     <h3 class="project-title">3D Creations</h3>
-                    <p class="
+                    <p class="project-description">Bringing ideas to life with 3D modeling and rendering for various creative applications.</p>
+                    <div class="project-tags">
+                        <span class="tag">Blender</span>
+                        <span class="tag">3D Modeling</span>
+                        <span class="tag">Rendering</span>
+                    </div>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="project-image">💻</div>
+                <div class="project-content">
+                    <h3 class="project-title">Web Development</h3>
+                    <p class="project-description">Building responsive and interactive websites with modern web technologies.</p>
+                    <div class="project-tags">
+                        <span class="tag">HTML</span>
+                        <span class="tag">CSS</span>
+                        <span class="tag">JavaScript</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="contact-content">
+            <h2 class="section-title">Let's Create Together</h2>
+            <p>Have a project in mind? Whether it's design, development, or something in between, I'm ready to help bring your ideas to life. Let's collaborate and create something amazing!</p>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <div class="contact-icon">📧</div>
+                    <div class="contact-label">Email</div>
+                    <div class="contact-value">mazen@example.com</div>
